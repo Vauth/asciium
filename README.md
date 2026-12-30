@@ -49,7 +49,7 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-No build step and no dependencies. GitHub Pages, Cloudflare Pages and any static file host work as is.
+No build step and no dependencies. GitHub Pages and any static file host work as is.
 
 ## Tech stack
 
