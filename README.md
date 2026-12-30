@@ -14,7 +14,7 @@
 <p align="center"><b>Medieval ASCII Software.</b> Forge images and video into glyph art, right in your browser.</p>
 
 <p align="center">
-  <a href="https://asciium.pages.dev"><img src="https://asciium.pages.dev/assets/img/screenshot.png" alt="Asciium on laptop and Android — a castle forged in Elder Runes" width="100%"></a>
+  <a href="https://asciium.pages.dev"><img src="assets/img/screenshot.png" alt="Asciium on laptop and Android — a castle forged in Elder Runes" width="100%"></a>
 </p>
 
 ## Features
