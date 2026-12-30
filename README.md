@@ -51,36 +51,12 @@ python3 -m http.server 8000
 
 No build step and no dependencies. GitHub Pages, Cloudflare Pages and any static file host work as is.
 
-
 ## Tech stack
 
 - **HTML5** — semantic markup, Canvas 2D rendering
 - **CSS3** — one shared design-token system, fluid responsive layout, no framework
 - **Vanilla JavaScript** — no libraries, no bundler, no build step
 - **Web APIs** — File, Drag and Drop, Clipboard, MediaRecorder (WebM/MP4 export), localStorage (presets and recent colours)
-
-## Project structure
-
-```
-index.html                  page markup
-assets/
-  css/
-    app.css                 design tokens, layout, components
-  js/
-    data.js                 character sets, palettes, effects, built-in presets
-    render.js               state, source loading, ASCII rendering, effects
-    ui.js                   glyph list, palettes, effects and preset UI
-    export.js               PNG, TXT, clipboard and WebM export
-    app.js                  wiring, colour picker, init, no-zoom guard
-  img/
-    favicon.svg             logo / favicon
-    og.png                  social preview image
-    apple-touch-icon.png    touch icon
-    screenshot.png          README laptop + Android composite
-README.md
-LICENSE
-.gitignore
-```
 
 ## Limits
 
@@ -90,25 +66,3 @@ LICENSE
 - TXT export is a true character grid; view it in a monospace font to keep the artwork aligned.
 - Presets and recent colours are stored in your browser's localStorage, so they do not sync between devices. Use preset export/import to move them.
 - Page zoom is intentionally disabled so the editor behaves like an app on touch devices.
-
-## Development
-
-Edit the files directly; there is nothing to install and nothing to build.
-
-```sh
-# syntax-check the JavaScript
-node --check assets/js/data.js
-node --check assets/js/render.js
-node --check assets/js/ui.js
-node --check assets/js/export.js
-node --check assets/js/app.js
-
-# serve locally
-python3 -m http.server 8000
-```
-
-Keep the UI uniform: one DOM, one component system, shared design tokens for desktop and Android. Layout adapts by stacking and sticky positioning, never by shipping a separate mobile interface.
-
-## License
-
-[MIT](LICENSE)
