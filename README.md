@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="https://asciium.pages.dev"><img src="assets/img/favicon.svg" alt="Asciium logo" width="96" height="96"></a>
+  <a href="https://vauth.github.io/asciium/"><img src="assets/img/favicon.svg" alt="Asciium logo" width="96" height="96"></a>
 </p>
 
 <h1 align="center">Asciium</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/live-asciium.pages.dev-d4a437?style=flat&labelColor=14171c" alt="Live at asciium.pages.dev">
+  <img src="https://img.shields.io/badge/live-vauth.github.io%2Fasciium-d4a437?style=flat&labelColor=14171c" alt="Live at vauth.github.io/asciium">
   <img src="https://img.shields.io/badge/build-none-d4a437?style=flat&labelColor=14171c" alt="No build step">
   <img src="https://img.shields.io/badge/dependencies-none-d4a437?style=flat&labelColor=14171c" alt="No dependencies">
   <img src="https://img.shields.io/badge/runs-100%25%20local-d4a437?style=flat&labelColor=14171c" alt="Runs 100% locally">
@@ -14,7 +14,7 @@
 <p align="center"><b>Medieval ASCII Software.</b> Forge images and video into glyph art, right in your browser.</p>
 
 <p align="center">
-  <a href="https://asciium.pages.dev"><img src="assets/img/screenshot.png" alt="Asciium on laptop and Android — a castle forged in Elder Runes" width="100%"></a>
+  <a href="https://vauth.github.io/asciium/"><img src="assets/img/screenshot.png" alt="Asciium on laptop and Android — a castle forged in Elder Runes" width="100%"></a>
 </p>
 
 ## Features
@@ -42,7 +42,7 @@
 
 ## How to run
 
-Open the [live demo](https://asciium.pages.dev), or run it locally:
+Open the [live demo](https://vauth.github.io/asciium/), or run it locally:
 
 ```sh
 python3 -m http.server 8000
