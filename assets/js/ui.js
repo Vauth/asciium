@@ -19,7 +19,7 @@ var setListScrolled = false;
 function buildSetList(){
   var list = $("setList");
   list.innerHTML = "";
-  var q = ($("setSearch").value || "").toLowerCase();
+  var q = ($("setSearch").value || "").trim().toLowerCase();
   var shown = 0, lastCategory = "";
   SETS.forEach(function(s, i){
     if (state.category !== "All" && s.category !== state.category) return;
@@ -44,6 +44,8 @@ function buildSetList(){
       state.setIndex = i;
       var scroll = list.scrollTop;
       buildSetList(); list.scrollTop = scroll;
+      var again = list.querySelector('[data-index="' + i + '"]');
+      if (again) again.focus({ preventScroll:true });
       updatePreview(); markDirty();
       setStatus("Glyph set: <b>" + s.name + "</b> (" + s.category + ").");
     });
@@ -188,18 +190,19 @@ function applySettings(s){
   if (["custom","transparent"].indexOf(state.bgMode)<0) state.bgMode="custom";
   if (!/^#[0-9a-f]{6}$/i.test(state.singleColor)) state.singleColor="#f2ead8";
   if (!/^#[0-9a-f]{6}$/i.test(state.bgColor)) state.bgColor="#070505";
-  state.custom=glyphsOf(state.custom).slice(0,10).join("");
-  if (s.setIndex !== undefined && SETS[s.setIndex]) state.setIndex = s.setIndex;
+  state.custom=glyphsOf(String(state.custom||"").replace(/[\u0000-\u001f\u007f]/g,"")).slice(0,10).join("");
+  if (Number.isInteger(s.setIndex) && SETS[s.setIndex]) state.setIndex = s.setIndex;
   if (s.setName){
     var idx = SETS.findIndex(function(x){ return x.name === s.setName; });
     if (idx >= 0) state.setIndex = idx;
   }
   if (Array.isArray(s.effects)){
     s.effects.forEach(function(saved){
+      if (!saved || typeof saved !== "object") return;
       var fx = state.effects.find(function(f){ return f.id === saved.id; });
       if (fx){ fx.on = !!saved.on; fx.intensity = clamp(Number(saved.intensity)||0, 0, 100); }
     });
-    var order = s.effects.map(function(saved){ return saved.id; });
+    var order = s.effects.map(function(saved){ return saved && saved.id; });
     state.effects.sort(function(a,b){
       var ia = order.indexOf(a.id), ib = order.indexOf(b.id);
       return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
@@ -208,7 +211,8 @@ function applySettings(s){
   if (s.effects && !Array.isArray(s.effects)){
     Object.keys(s.effects).forEach(function(id){
       var fx = state.effects.find(function(f){ return f.id === id; });
-      if (fx){ fx.on = !!s.effects[id][0]; fx.intensity = s.effects[id][1]; }
+      var pair = s.effects[id];
+      if (fx && Array.isArray(pair)){ fx.on = !!pair[0]; fx.intensity = clamp(Number(pair[1])||0, 0, 100); }
     });
   }
   rebuildColorCaches();
@@ -266,6 +270,9 @@ function buildUserPresets(){
     del.setAttribute("aria-label", "Delete preset " + p.name);
     del.addEventListener("click", function(){
       userPresets.splice(i,1); persistPresets(); buildUserPresets();
+      var rows = $("userPresets").querySelectorAll(".user-preset-row .btn");
+      var next = rows[Math.min(i, rows.length-1)] || $("presetName");
+      if (next) next.focus();
       setStatus("Preset deleted: <b>" + escapeHtml(p.name) + "</b>.");
     });
     row.appendChild(load); row.appendChild(del);

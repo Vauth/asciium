@@ -42,8 +42,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,[t
  border:1px solid var(--line2);border-radius:var(--radius);background:var(--panel3);color:var(--ink);
  font-weight:650;white-space:nowrap}
 .btn:hover{border-color:#4a5462;background:#262d37}
-.btn.primary,.btn.brass{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
-.btn.primary:hover,.btn.brass:hover{background:var(--gold2);border-color:var(--gold2)}
+.btn.brass{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.btn.brass:hover{background:var(--gold2);border-color:var(--gold2)}
 .btn.small{min-height:36px;padding:5px 10px;font-size:12.5px}
 .btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2)}
 .btn:disabled{opacity:.42;cursor:not-allowed}
@@ -101,7 +101,6 @@ input[type=range]:disabled::-moz-range-thumb{background:#7a8492}
 .set-btn[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-dim);box-shadow:inset 3px 0 0 var(--gold)}
 .set-btn .name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:13px;color:var(--ink)}
 .set-btn .name>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.set-btn .name .cat{font-weight:600;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
 .set-btn .glyphs{display:block;font-family:var(--mono);font-size:13px;color:var(--gold2);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;line-height:1.4}
 
 /* colour */

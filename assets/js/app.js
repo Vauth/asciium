@@ -85,7 +85,7 @@ function toggleVideo(){
 }
 $("videoPlayBtn").addEventListener("click", toggleVideo);
 $("videoSeek").addEventListener("input", function(){
-  if (videoEl.duration){
+  if (isFinite(videoEl.duration) && videoEl.duration > 0){
     videoEl.currentTime = Number($("videoSeek").value)/1000 * videoEl.duration;
     markDirty();
   }
@@ -124,7 +124,7 @@ try {
   if (Array.isArray(savedPresets)) userPresets = savedPresets.filter(function(p){
     return p && typeof p.name === "string" && p.name.trim() &&
       p.settings && typeof p.settings === "object" && !Array.isArray(p.settings);
-  }).map(function(p){ return { name:p.name.slice(0,32), settings:p.settings }; });
+  }).slice(0,200).map(function(p){ return { name:p.name.slice(0,32), settings:p.settings }; });
 } catch(e) {}
 function persistPresets(){
   try { localStorage.setItem("asciium-presets", JSON.stringify(userPresets)); return true; }
@@ -158,14 +158,15 @@ $("presetFileInput").addEventListener("change", function(){
   var file = $("presetFileInput").files[0];
   $("presetFileInput").value = "";
   if (!file) return;
+  if (file.size > 2*1024*1024){ setStatus("That presets file is too large to import."); return; }
   file.text().then(function(text){
     var data = JSON.parse(text);
     var list = Array.isArray(data) ? data : data.presets;
     if (!Array.isArray(list) || !list.length) throw new Error("empty");
     var imported = 0;
-    list.forEach(function(p){
+    list.slice(0,200).forEach(function(p){
       if (!p || !p.settings || typeof p.settings !== "object" || Array.isArray(p.settings)) return;
-      var name = String(p.name || "Imported preset").slice(0,32);
+      var name = (String(p.name || "").trim() || "Imported preset").slice(0,32);
       var existing = userPresets.findIndex(function(x){ return x.name.toLowerCase() === name.toLowerCase(); });
       if (existing >= 0) userPresets[existing] = { name:name, settings:p.settings };
       else userPresets.push({ name:name, settings:p.settings });
@@ -225,7 +226,8 @@ document.addEventListener("keydown", function(e){
     e.preventDefault(); $("fileInput").click();
   } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e"){
     e.preventDefault(); exportPNG();
-  } else if (e.code === "Space" && !typing && tag !== "BUTTON" && source.kind === "video"){
+  } else if (e.code === "Space" && !typing && tag !== "BUTTON" && tag !== "A" &&
+      !(e.target && e.target.closest && e.target.closest("[tabindex],dialog")) && source.kind === "video"){
     e.preventDefault(); toggleVideo();
   }
 });
@@ -368,6 +370,7 @@ $("cpHue").addEventListener("input", function(){
 });
 [["cpR",0],["cpG",1],["cpB",2]].forEach(function(pair){
   $(pair[0]).addEventListener("input", function(){
+    if ($(pair[0]).value === "") return;
     var v = Number($(pair[0]).value);
     if (!isFinite(v)) return;
     var rgb = hexRgb(cpCurrent); rgb[pair[1]] = clamp(Math.round(v),0,255);

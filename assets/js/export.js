@@ -59,12 +59,14 @@ function copyTXT(){
   else setStatus("Copy was blocked by this browser. Use Export TXT instead.");
 }
 function fallbackCopy(text){
+  var prevFocus = document.activeElement;
   var ta = document.createElement("textarea");
   ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
   document.body.appendChild(ta); ta.select();
   var ok = false;
   try { ok = document.execCommand("copy"); } catch(e){}
   ta.remove();
+  if (prevFocus && prevFocus.focus) prevFocus.focus();
   return ok;
 }
 var recording = false;
@@ -89,12 +91,12 @@ function exportWebM(){
   var actualMime = recorder.mimeType || mime || "video/webm";
   ext = actualMime.indexOf("mp4") !== -1 ? "mp4" : "webm";
   var chunks = [];
-  var frameTick = null;
+  var frameTick = null, tick = null;
   recording = true;
   $("exportWebm").disabled = true;
   recorder.ondataavailable = function(e){ if (e.data.size) chunks.push(e.data); };
   recorder.onstop = function(){
-    clearInterval(frameTick);
+    clearInterval(frameTick); clearInterval(tick);
     recording = false;
     $("exportWebm").disabled = !hasArtwork();
     $("exportWebm").textContent = "Record WebM video";
@@ -110,12 +112,19 @@ function exportWebM(){
   recorder.onerror = function(){
     if (recorder.state !== "inactive") recorder.stop();
   };
-  recorder.start(200);
+  try { recorder.start(200); }
+  catch(e){
+    recording = false;
+    $("exportWebm").disabled = !hasArtwork();
+    if (resumePause) videoEl.pause();
+    setStatus("WebM recording could not start in this browser.");
+    return;
+  }
   frameTick = setInterval(function(){ render(performance.now()); }, 33);
   var remaining = seconds;
   $("exportWebm").textContent = "Recording... " + remaining + "s";
   setStatus("Recording WebM for <b>" + seconds + " seconds</b>. Keep this tab in view.");
-  var tick = setInterval(function(){
+  tick = setInterval(function(){
     remaining--;
     if (remaining > 0) $("exportWebm").textContent = "Recording... " + remaining + "s";
     else clearInterval(tick);

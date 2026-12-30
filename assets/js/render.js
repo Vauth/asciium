@@ -325,7 +325,7 @@ function loop(ts){
     render(ts);
     needsRender = false;
   }
-  if (source.kind === "video" && videoEl.duration){
+  if (source.kind === "video" && isFinite(videoEl.duration) && videoEl.duration > 0){
     if (document.activeElement !== $("videoSeek")){
       $("videoSeek").value = Math.round(videoEl.currentTime / videoEl.duration * 1000);
     }
@@ -373,6 +373,7 @@ function loadFile(file){
       $("videoControls").classList.add("on");
       $("sourceLabel").textContent = file.name;
       $("sourceLabel").title = file.name;
+      stage.setAttribute("aria-label", "ASCII art of video " + file.name);
       videoEl.play().then(function(){ $("videoPlayBtn").textContent = "❚❚ Pause"; }).catch(function(){
         $("videoPlayBtn").textContent = "▶ Play";
       });
@@ -395,6 +396,7 @@ function loadFile(file){
       $("videoControls").classList.remove("on");
       $("sourceLabel").textContent = file.name;
       $("sourceLabel").title = file.name;
+      stage.setAttribute("aria-label", "ASCII art of image " + file.name);
       markDirty();
       setStatus("Image loaded: <b>" + escapeHtml(file.name) + "</b> (" + img.naturalWidth + " x " + img.naturalHeight + ").");
     };
