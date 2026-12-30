@@ -51,7 +51,6 @@ python3 -m http.server 8000
 
 No build step and no dependencies. GitHub Pages, Cloudflare Pages and any static file host work as is.
 
-Works in any modern browser — Chrome, Edge, Firefox, Safari — on desktop and mobile. No install, no account.
 
 ## Tech stack
 
@@ -79,6 +78,7 @@ assets/
     apple-touch-icon.png    touch icon
     screenshot.png          README laptop + Android composite
 README.md
+LICENSE
 .gitignore
 ```
 
@@ -109,7 +109,6 @@ python3 -m http.server 8000
 
 Keep the UI uniform: one DOM, one component system, shared design tokens for desktop and Android. Layout adapts by stacking and sticky positioning, never by shipping a separate mobile interface.
 
-<p align="center">
-  <b>Asciium</b> — Medieval ASCII Software · <a href="https://asciium.pages.dev">asciium.pages.dev</a><br>
-  Forge well.
-</p>
+## License
+
+[MIT](LICENSE)
